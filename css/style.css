@@ -1,0 +1,1659 @@
+/* =========================================
+   KONGO NOVA GROUP — Feuille de styles
+   ========================================= */
+
+/* Variables et réinitialisation */
+:root {
+  --primary: #005a8c;      /* Bleu institutionnel */
+  --primary-dark: #003d66;
+  --accent: #fcd303;       /* Jaune (drapeau RDC) */
+  --text: #1a1a2e;
+  --text-light: #5b6575;
+  --bg: #ffffff;
+  --light-bg: #f4f6f9;
+  --border: #e2e6ea;
+  --white: #ffffff;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --hero-img-max-height: 45vh;
+}
+
+/* Contrainte globale des images pour éviter tout débordement */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.image-3d {
+  max-width: 100%;
+  max-height: var(--hero-img-max-height);
+  object-fit: cover;
+  width: auto;
+}
+
+/* Empêche le défilement horizontal sur toute la page */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* Sur mobile, l'image du hero ne doit pas déborder */
+@media (max-width: 768px) {
+  .hero .scene-3d {
+    max-height: var(--hero-img-max-height);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero .scene-3d img {
+    max-height: var(--hero-img-max-height);
+    width: auto;
+  }
+}
+
+/* =========================================
+   GALERIE D'IMAGES (manioc)
+   ========================================= */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.gallery-item {
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-8px) rotateX(5deg);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.gallery-item .scene-3d {
+  height: 220px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover .gallery-img {
+  transform: scale(1.1);
+}
+
+.gallery-item p {
+  padding: 14px 16px;
+  margin: 0;
+  text-align: center;
+  font-weight: 600;
+  color: var(--primary);
+  font-size: 0.95rem;
+}
+
+/* Responsive galerie */
+@media (max-width: 480px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .gallery-item .scene-3d {
+    height: 180px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+.section {
+  padding: 60px 0;
+}
+
+.section-title {
+  font-size: 1.9rem;
+  color: var(--primary);
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--text-light);
+  margin-bottom: 40px;
+  font-size: 1.1rem;
+}
+
+/* Boutons */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--text);
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: var(--white);
+}
+
+/* Header / Navigation */
+header {
+  background: var(--primary);
+  color: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: var(--shadow);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  gap: 26px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: opacity 0.2s;
+}
+
+.nav-links a:hover {
+  opacity: 0.85;
+}
+
+.nav-btn {
+  margin-left: 10px;
+}
+
+/* Burger menu (mobile) */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 24px;
+  height: 2.5px;
+  background: var(--white);
+  border-radius: 2px;
+}
+
+/* Hero */
+.hero {
+  padding: 70px 0;
+  text-align: center;
+  background: var(--light-bg);
+}
+
+.hero h1 {
+  font-size: 2.4rem;
+  color: var(--primary);
+  margin-bottom: 16px;
+  line-height: 1.25;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  color: var(--text-light);
+  max-width: 700px;
+  margin: 0 auto 28px auto;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Pôles (page Accueil) */
+.poles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.pole-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 28px 22px;
+  box-shadow: var(--shadow);
+}
+
+.pole-card h3 {
+  font-size: 1.25rem;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.pole-card p {
+  color: var(--text-light);
+  margin-bottom: 20px;
+  font-size: 0.98rem;
+}
+
+.image-placeholder {
+  background: var(--light-bg);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 0 16px;
+  margin-bottom: 20px;
+}
+
+/* Arguments (Pourquoi nous ?) */
+.arguments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.arg-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 26px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.arg-card strong {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.arg-card span {
+  color: var(--text-light);
+  font-size: 0.95rem;
+}
+
+/* Services / Avantages / Garanties */
+.features-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.features-list li {
+  background: var(--light-bg);
+  padding: 16px 20px;
+  border-radius: 8px;
+  border-left: 4px solid var(--accent);
+  font-size: 0.98rem;
+  color: var(--text);
+}
+
+/* Deux colonnes (texte + image) */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.two-col .text h2 {
+  font-size: 1.7rem;
+  color: var(--primary);
+  margin-bottom: 14px;
+}
+
+.two-col .text p {
+  color: var(--text-light);
+  margin-bottom: 14px;
+  font-size: 1rem;
+}
+
+.two-col img {
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+/* CTA */
+.cta {
+  background: var(--primary);
+  color: var(--white);
+  padding: 50px 0;
+  text-align: center;
+}
+
+.cta h2 {
+  font-size: 1.8rem;
+  margin-bottom: 14px;
+}
+
+.cta p {
+  color: #d7e3ee;
+  margin-bottom: 24px;
+  font-size: 1.05rem;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 24px;
+  font-size: 1rem;
+  color: #e8f0f7;
+}
+
+.contact-details strong {
+  color: var(--white);
+}
+
+/* Footer */
+footer {
+  background: var(--primary-dark);
+  color: var(--white);
+  padding: 32px 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+footer p {
+  opacity: 0.85;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+
+  .nav-links {
+    position: fixed;
+    inset: 0 0 0 60%;
+    background: var(--primary-dark);
+    flex-direction: column;
+    padding: 90px 30px 30px;
+    gap: 20px;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    box-shadow: -4px 0 12px rgba(0,0,0,0.15);
+  }
+
+  .nav-links.open {
+    transform: translateX(0);
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .two-col {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .cta {
+    padding: 40px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+  .section-title {
+    font-size: 1.6rem;
+  }
+}
+
+/* =========================================
+   ANIMATIONS
+   ========================================= */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(252, 211, 3, 0.4); }
+  70% { box-shadow: 0 0 0 12px rgba(252, 211, 3, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(252, 211, 3, 0); }
+}
+
+/* Apparition au chargement de la page */
+.hero h1,
+.hero p,
+.hero-actions {
+  opacity: 0;
+  animation: fadeIn 1s ease forwards;
+}
+
+.hero h1 { animation-delay: 0.2s; }
+.hero p { animation-delay: 0.4s; }
+.hero-actions { animation-delay: 0.6s; }
+
+/* Révélation au défilement */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Délais décalés pour les cartes et listes */
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* Effets de survol sur les cartes pôles */
+.pole-card {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.pole-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Effets de survol sur les arguments */
+.arg-card {
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.arg-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+/* Effets de survol sur les listes */
+.features-list li {
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.features-list li:hover {
+  transform: translateX(6px);
+  background: #eef2f6;
+}
+
+/* Boutons animés */
+.btn {
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 90, 140, 0.25);
+  animation: pulse 2s infinite;
+}
+
+.btn-outline:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 90, 140, 0.15);
+}
+
+/* Nav links animés */
+.nav-links a {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Image placeholder subtile */
+.image-placeholder {
+  transition: transform 0.4s ease, border-color 0.4s ease;
+}
+
+.image-placeholder:hover {
+  transform: scale(1.02);
+  border-color: var(--primary);
+}
+
+/* Petit badge d'appel sur le CTA */
+.cta .btn-primary {
+  animation: pulse 3s infinite;
+}
+
+/* =========================================
+   NOUVELLES ANIMATIONS
+   ========================================= */
+
+/* Texte qui s'écrit (typewriter) */
+.typewriter {
+  overflow: hidden;
+  border-right: 2px solid var(--accent);
+  white-space: nowrap;
+  animation: typewriter 3.5s steps(40, end) forwards,
+             blink 0.75s step-end infinite;
+}
+
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* Compteurs animés */
+.counter {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  display: block;
+}
+
+.counter-label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+/* Icônes animées */
+.icon-animated {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px auto;
+  display: block;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Apparition en cascade (stagger) pour les pôles */
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+
+/* Bouton retour en haut */
+.scroll-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 50px;
+  height: 50px;
+  background: var(--accent);
+  color: var(--text);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 900;
+}
+
+.scroll-top.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.scroll-top:hover {
+  transform: translateY(-4px);
+  background: #e6be00;
+}
+
+/* Lignes décoratives qui se dessinent */
+.draw-line {
+  position: relative;
+  display: inline-block;
+}
+
+.draw-line::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--accent);
+  animation: drawLine 1.5s ease forwards;
+}
+
+@keyframes drawLine {
+  to { width: 100%; }
+}
+
+/* =========================================
+   EFFETS 3D CSS
+   ========================================= */
+
+.scene-3d {
+  perspective: 1000px;
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.card-3d:hover {
+  transform: rotateX(8deg) rotateY(8deg) scale(1.02);
+}
+
+.card-3d > * {
+  backface-visibility: hidden;
+}
+
+.image-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+}
+
+.image-3d:hover {
+  transform: translateZ(20px) scale(1.03);
+}
+
+/* Boutons en relief 3D */
+.btn-3d {
+  position: relative;
+  box-shadow: 0 6px 0 #003d66, 0 12px 20px rgba(0,0,0,0.15);
+  transition: all 0.2s ease;
+}
+
+.btn-3d:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #003d66, 0 6px 10px rgba(0,0,0,0.15);
+}
+
+/* Carte pôle avec effet 3D */
+.pole-card-3d {
+  transform-style: preserve-3d;
+  transition: all 0.5s ease;
+}
+
+.pole-card-3d:hover {
+  transform: rotateX(5deg) rotateY(3deg) translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15), 0 0 0 1px rgba(252,211,3,0.2);
+}
+
+/* =========================================
+   ACCUEIL — ANIMATION 3D TITRE HERO
+   ========================================= */
+.title-3d {
+  display: inline-block;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  animation: titleFloat3d 6s ease-in-out infinite;
+}
+
+.title-3d:hover {
+  transform: rotateX(8deg) rotateY(8deg) scale(1.03);
+}
+
+@keyframes titleFloat3d {
+  0%, 100% {
+    transform: translateZ(0) rotateX(0) rotateY(0);
+  }
+  25% {
+    transform: translateZ(12px) rotateX(2deg) rotateY(-2deg);
+  }
+  50% {
+    transform: translateZ(8px) rotateX(-1deg) rotateY(3deg);
+  }
+  75% {
+    transform: translateZ(15px) rotateX(1deg) rotateY(-1deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-3d {
+    animation: none !important;
+    transform: none !important;
+  }
+  .title-3d:hover {
+    transform: none !important;
+  }
+}
+
+/* =========================================
+   PIED DE PAGE — BLOC CONTACTEZ-NOUS (COLONNE)
+   ========================================= */
+.footer-contact {
+  background: var(--primary-dark);
+  color: var(--white);
+  padding: 40px 0 30px;
+  margin-top: 60px;
+}
+
+.footer-contact h3 {
+  color: var(--white);
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.footer-contact p {
+  color: #d7e3ee;
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 1rem;
+}
+
+.footer-contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 24px;
+  font-size: 1rem;
+  color: #e8f0f7;
+}
+
+.footer-contact-details strong {
+  color: var(--white);
+}
+
+.footer-contact .btn-primary {
+  background: var(--accent);
+  color: var(--text);
+  display: inline-block;
+}
+
+.footer-contact .btn-primary:hover {
+  opacity: 0.9;
+}
+
+/* =========================================
+   TECH — GRILLE NOTRE APPROCHE
+   ========================================= */
+.approach-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+  margin-top: 10px;
+}
+
+.approach-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 26px 22px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.approach-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 24px rgba(0, 90, 140, 0.12);
+}
+
+.approach-card .approach-number {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.approach-card strong {
+  display: block;
+  color: var(--primary);
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.approach-card p {
+  color: var(--text-light);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* =========================================
+   TECH — GRILLE DOMAINES D'INTERVENTION
+   ========================================= */
+.intervention-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.intervention-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 26px 22px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.intervention-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 24px rgba(0, 90, 140, 0.12);
+}
+
+.intervention-card .intervention-number {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.intervention-card strong {
+  display: block;
+  color: var(--primary);
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.intervention-card p {
+  color: var(--text-light);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Révélation par défaut si JS désactivé */
+.no-js .intervention-card,
+.intervention-card.active {
+  opacity: 1;
+  transform: none;
+}
+
+/* =========================================
+   TECH — SECTION "CE QUE NOUS SOMMES"
+   ========================================= */
+.about-tech {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 40px;
+  align-items: center;
+}
+
+.about-text p {
+  margin-bottom: 18px;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.about-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .about-tech {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .about-image img {
+    max-height: 350px;
+  }
+}
+
+/* =========================================
+   TECH — BADGE CCMN (HERO)
+   ========================================= */
+.ccmn-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 10px 18px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #000;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow);
+}
+
+.ccmn-acronyme {
+  color: #000;
+}
+
+/* Titre Tech en deux lignes */
+.h1-sub {
+  display: block;
+  font-size: 0.95em;
+  font-weight: 400;
+  margin-top: 6px;
+  opacity: 0.9;
+}
+
+/* =========================================
+   TRANSPORT — HERO SANS PHOTO
+   ========================================= */
+.hero-transport {
+  text-align: center;
+  padding: 70px 0 80px;
+}
+
+.hero-transport-content {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.hero-transport-content h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.hero-transport-content p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text-light);
+  margin-bottom: 0;
+}
+
+.hero-transport-content .hero-actions .btn {
+  min-width: 200px;
+  text-align: center;
+}
+
+/* =========================================
+   TRANSPORT — NOUVEAUX SERVICES (CARTES)
+   ========================================= */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.service-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 26px 22px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 24px rgba(0, 90, 140, 0.12);
+}
+
+.service-card .service-number {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.service-card strong {
+  display: block;
+  color: var(--primary);
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.service-card p {
+  color: var(--text-light);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* =========================================
+   TRANSPORT — COMMENT RÉSERVER (ÉTAPES)
+   ========================================= */
+.booking-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.booking-step {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px 20px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.booking-step:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.booking-step .step-number {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #000;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.booking-step strong {
+  display: block;
+  color: var(--primary);
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.booking-step p {
+  color: var(--text-light);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* =========================================
+   TRANSPORT — GRILLE ZONE D'ACTIVITÉ
+   ========================================= */
+.zone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.zone-item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.zone-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.zone-item strong {
+  display: block;
+  color: var(--primary);
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+.zone-item span {
+  color: var(--text-light);
+  font-size: 0.88rem;
+}
+
+/* Réduction des animations si l'utilisateur préfère peu de mouvement */
+@media (prefers-reduced-motion: reduce) {
+  .hero h1, .hero p, .hero-actions,
+  .reveal, .pole-card, .arg-card, .features-list li,
+  .btn, .nav-links a, .image-placeholder,
+  .typewriter, .icon-animated, .draw-line,
+  .card-3d, .image-3d, .pole-card-3d {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .typewriter {
+    border-right: none;
+    width: auto;
+  }
+  .card-3d:hover, .pole-card-3d:hover {
+    transform: none;
+  }
+}
+
+/* =========================================
+   ACCUEIL — SECTION 1 : HERO FOND FLOUTÉ
+   ========================================= */
+.hero-home {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  min-height: 72vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url('../photo/group-multinational-busy-people-working-office.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(4px) brightness(0.65);
+  transform: scale(1.05);
+}
+
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(135deg, rgba(0, 90, 140, 0.75) 0%, rgba(0, 61, 102, 0.68) 60%, rgba(0, 61, 102, 0.8) 100%);
+}
+
+.container.hero-content-wrapper {
+  position: relative;
+  z-index: 2;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.hero-content {
+  max-width: 720px;
+  color: var(--white);
+  text-align: center;
+  margin: 0 auto;
+}
+
+.hero-badge {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow);
+}
+
+.hero-content h1 {
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  line-height: 1.15;
+  margin: 0 auto 20px auto;
+  color: var(--white);
+}
+
+.hero-content h1 .highlight {
+  color: var(--accent);
+}
+
+.hero-home .hero-content > p {
+  max-width: 620px;
+  margin: 0 auto 26px auto;
+  color: #e8f0f7;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.hero-home .hero-actions {
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.hero-home .hero-actions .btn-primary {
+  background: var(--accent);
+  color: var(--text);
+}
+
+.hero-home .hero-actions .btn-outline {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: var(--white);
+}
+
+.hero-home .hero-actions .btn-outline:hover {
+  background: var(--accent);
+  color: var(--text);
+}
+
+.hero-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.hero-points li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--white);
+  font-size: 0.92rem;
+  font-weight: 600;
+  opacity: 0.95;
+}
+
+.hero-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .hero-home {
+    min-height: 60vh;
+  }
+
+  .hero-content {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .hero-home .hero-actions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-home {
+    min-height: 55vh;
+  }
+
+  .hero-content h1 {
+    font-size: 1.9rem;
+  }
+
+  .hero-home .hero-content > p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-home .hero-actions {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .hero-home .hero-actions .btn {
+    display: block;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg {
+    filter: brightness(0.6);
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   ACCUEIL — SECTION 2 : GALERIE D'ACTIVITÉS
+   ========================================= */
+.section-activities {
+  background: var(--bg);
+}
+
+.section-activities .section-subtitle {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-title.draw-line {
+  display: table;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.activity-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin-top: 38px;
+}
+
+.activity-card {
+  position: relative;
+  display: block;
+  min-height: 330px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  isolation: isolate;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.activity-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 44px rgba(0, 31, 51, 0.2);
+}
+
+.activity-card:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.activity-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.activity-card:hover img {
+  transform: scale(1.06);
+}
+
+.activity-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(0, 25, 45, 0) 28%, rgba(0, 25, 45, 0.9) 100%);
+}
+
+.activity-body {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px;
+  color: var(--white);
+}
+
+.activity-tag {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.activity-body h3 {
+  margin-bottom: 6px;
+  color: var(--white);
+  font-size: 1.35rem;
+}
+
+.activity-body p {
+  max-width: 46ch;
+  margin-bottom: 12px;
+  color: #dfe9f2;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.activity-link {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.activity-card:hover .activity-link {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .hero-content {
+    max-width: 680px;
+  }
+
+  .hero-visual {
+    max-width: 680px;
+    padding: 0 0 28px 0;
+  }
+
+  .hero-float-card {
+    left: 16px;
+    bottom: -10px;
+  }
+
+  .activity-card {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-home {
+    padding: 48px 0 64px;
+  }
+
+  .hero-visual::before {
+    display: none;
+  }
+
+  .hero-home .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .activity-gallery {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-badge {
+    font-size: 0.76rem;
+  }
+
+  .hero-home .hero-content h1 {
+    font-size: 1.75rem;
+  }
+
+  .hero-float-card {
+    left: 12px;
+    right: 12px;
+    max-width: none;
+  }
+
+  .activity-card {
+    min-height: 280px;
+  }
+
+  .activity-body {
+    padding: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .activity-card,
+  .activity-card img {
+    transition: none !important;
+  }
+
+  .activity-card:hover {
+    transform: none;
+  }
+
+  .activity-card:hover img {
+    transform: none;
+  }
+}
