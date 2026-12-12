@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sha-703.github.io/kongo-nova-group/sitemap.xml

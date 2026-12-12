@@ -1,0 +1,31 @@
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Fichiers d'éditeur / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+
+# Fichiers temporaires
+.tmp/
+.temp/
+
+# Node (si jamais ajouté plus tard)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Environnement
+.env
+.env.local
+
+# Mac
+__MACOSX/

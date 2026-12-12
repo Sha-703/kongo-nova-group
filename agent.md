@@ -11,12 +11,11 @@
 
 - **Slogan / positionnement :** « L'innovation au service du développement congolais »
 - **Zone d'activité :** Kinshasa et Kongo Central (RDC)
-- **3 pôles :**
+- **2 pôles :**
   - **Kongo Nova Tech** — cabinet numérique (systèmes, web, applications, maintenance)
   - **Kongo Nova Transport** — transport de personnes (ligne Kimpese–Kinshasa) et fret
-  - **Kongo Nova Transformation** — transformation/conditionnement du manioc (poudre et feuilles/pondu)
 - **Public cible :** entreprises, ménages, collectivités congolaises
-- **Objectif du site :** présenter le groupe, ses 3 pôles et générer des contacts (téléphone, e-mail, WhatsApp)
+- **Objectif du site :** présenter le groupe, ses 2 pôles et générer des contacts (téléphone, e-mail, WhatsApp)
 - **Langue :** français exclusivement (`<html lang="fr">`)
 - **Année de copyright affichée :** 2026
 
@@ -57,7 +56,6 @@ Kongo Nova Group/
 ├── apropos.html                      ← À propos (7,9 Ko)
 ├── kongo-nova-tech.html              ← Pôle numérique (5,0 Ko)
 ├── kongo-nova-transport.html         ← Pôle transport (5,1 Ko)
-├── kongo-nova-transformation.html    ← Pôle manioc (5,1 Ko)
 ├── css/
 │   └── style.css                     ← styles globaux (15 Ko)
 └── photo/                            ← 11 images JPG (~66 Mo au total)
@@ -105,15 +103,14 @@ Toutes les pages partagent la **même structure** : `<header>` sticky avec logo 
 
 | Page | Titre `<title>` | Contenu principal | Ancres internes |
 |---|---|---|---|
-| `index.html` | Kongo Nova Group — innovation et développement en RDC | Hero plein écran (photo de fond floutée + texte par-dessus), section pôles avec **Tech et Transport uniquement**, chiffres clés animés, galerie produits (manicoc), contact | `#poles`, `#galerie-manioc`, `#contact` |
+| `index.html` | Kongo Nova Group — innovation et développement en RDC | Hero plein écran (photo de fond floutée + texte par-dessus), section pôles avec **Tech et Transport uniquement**, chiffres clés animés, contact | `#poles`, `#contact` |
 | `apropos.html` | Kongo Nova Group — À propos \| RDC | Hero, « Notre CEO » (Kibambe Longo Charia, photo moi.jpeg), « Notre histoire », « Nos valeurs » (5 cartes), « Notre impact » (chiffres), contact | `#contact` |
 | `kongo-nova-tech.html` | Kongo Nova Tech — Conseil en systèmes numériques | RDC | Hero (CCMN), « Ce que nous sommes », 5 domaines d'intervention, « Notre approche », « Pourquoi Kongo Nova Tech », « Ce que nous ne faisons pas », contact | `#contact` |
 | `kongo-nova-transport.html` | Kongo Nova Transport — Voyage et location de véhicules | Kongo Central | Hero (H1 : « Voyagez en toute sécurité, sur l'axe Matadi – Kinshasa »), « Ce que nous sommes », 4 services (transport personnes, location avec/sans chauffeur, occasions/cérémonies, déplacements sur mesure), grille zone d'activité (Matadi · Kimpese · Lukala · Mbanza-Ngungu · Kinshasa), 5 engagements, « Comment réserver », contact | `#contact` |
-| `kongo-nova-transformation.html` | Kongo Nova Transformation — manioc transformé en RDC | Hero, 2 produits (poudre, pondu), 3 garanties, contact | `#contact` |
 
 ### Navigation (identique sur les 5 pages)
 
-Ordre exact : `Accueil` → `Kongo Nova Tech` → `Kongo Nova Transport` → `Kongo Nova Transformation` → `À propos` → bouton `Contact`.
+Ordre exact : `Accueil` → `Kongo Nova Tech` → `Kongo Nova Transport` → `À propos` → bouton `Contact`.
 
 - La page courante porte la classe `active` sur son lien (présent uniquement dans `apropos.html` actuellement ; les autres pages n'ont pas de lien actif stylé).
 - Le bouton Contact pointe vers `#contact` (section présente sur **chaque** page).
@@ -121,7 +118,7 @@ Ordre exact : `Accueil` → `Kongo Nova Tech` → `Kongo Nova Transport` → `Ko
 ### Détail des contenus métier
 
 **Chiffres clés (répétés sur index + apropos) :**
-- 3 pôles d'activité
+- 2 pôles d'activité
 - 2 villes couvertes (Kinshasa, Kimpese/Kongo Central)
 - 100 % hygiène et qualité
 
@@ -137,7 +134,6 @@ Ordre exact : `Accueil` → `Kongo Nova Tech` → `Kongo Nova Transport` → `Ko
 
 **Offres Transport :** ligne régulière Kimpese–Kinshasa, fret de marchandises (matières premières et produits transformés), ponctualité, véhicules entretenus, sécurité, tarifs clairs.
 
-**Produits Transformation :** poudre/farine de manioc en sachets, feuilles de manioc (pondu) emballées ; hygiène certifiée, prix stables, qualité constante.
 
 ---
 
@@ -152,7 +148,7 @@ Ces informations sont **dupliquées dans les 5 pages** (section `.cta#contact`).
 | E-mail | `shrlongo@gmail.com` (lien `mailto:`) |
 | Adresse | Kongo Central — Mbanza-Ngungu, quartier Noki, Av. du Palmier n°313, référence Camp Onatre n°5259 |
 
-Libellés des boutons CTA selon la page : « Nous envoyer un message » (accueil, à propos), « Demander un devis » (tech), « Réserver un transport » (transport), « Passer commande » (transformation).
+Libellés des boutons CTA selon la page : « Nous envoyer un message » (accueil, à propos), « Demander un devis » (tech), « Réserver un transport » (transport).
 
 ---
 
@@ -257,9 +253,9 @@ Liste des sélecteurs révélés, **différente selon la page** :
 ### Contenu & données
 - **Adresse non renseignée** : `[Adresse]` apparaît dans les 5 sections contact.
 - **E-mail sur Gmail** (`shrlongo@gmail.com`) plutôt qu'un domaine professionnel — à professionnaliser si possible.
-- **Images d'illustration non authentiques** : la galerie « manioc » utilise des photos de frites/pommes de terre, et les visuels proviennent manifestement de banques d'images. Les `alt` parlent de manioc. Risque de crédibilité ; prévoir de vraies photos des produits.
+- **Images d'illustration non authentiques** : certaines photos proviennent de banques d'images. Risque de crédibilité ; prévoir de vraies photos des produits et des équipes.
 - **Année de fondation absente** dans « Notre histoire » (`apropos.html`).
-- **Fautes mineures** : `aria-label="Icone numérique"` / `"Icone transport"` / `"Icone transformation"` dans `index.html` (accents manquants sur « Icône »).
+- **Fautes mineures** : `aria-label="Icone numérique"` / `"Icone transport"` dans `index.html` (accents manquants sur « Icône »).
 
 ### Performance
 - **66 Mo d'images** au total, dont plusieurs fichiers de **12 à 20 Mo** (`close-up-man-working-computer-chips.jpg` ≈ 19,8 Mo, `group-multinational-busy-people-working-office.jpg` ≈ 12,2 Mo). Le chargement initial est très lourd.
@@ -293,7 +289,7 @@ Liste des sélecteurs révélés, **différente selon la page** :
 ## 10. Améliorations recommandées (par priorité)
 
 1. **Performance** — compresser/redimensionner les images (max ~1600 px de large, qualité 75–80, WebP), ajouter `loading="lazy"` + `width`/`height`, supprimer les 2 images inutilisées. Objectif : < 2–3 Mo au premier chargement.
-2. **Contenu** — renseigner l'adresse réelle, remplacer les photos de frites par de vraies photos de manioc, ajouter l'année de fondation, corriger « Icone » → « Icône ».
+2. **Contenu** — renseigner l'adresse réelle, remplacer les photos de banques d'images par de vraies photos des produits et des équipes, ajouter l'année de fondation, corriger « Icone » → « Icône ».
 3. **Refactor léger** — extraire le script commun dans `js/main.js` et créer des includes (ou au minimum centraliser les coordonnées) ; déplacer les styles inline des images vers `style.css`.
 4. **Corriger le `.typewriter`** pour éviter la troncature des titres sur mobile.
 5. **Accessibilité** — `aria-expanded`/`aria-controls` sur le burger, fermeture Échap, lien d'évitement (« Aller au contenu »), focus visibles.
@@ -314,11 +310,11 @@ Liste des sélecteurs révélés, **différente selon la page** :
 | `admin-data-center-using-system-monitoring-software-tablet-device.jpg` | Section « Notre approche » (Tech) |
 | `images (1).jpg` | Hero Transport |
 | `images (2).jpg` | Section services (Transport) |
-| `flat-lay-french-fries-bowl.jpg` | Hero Transformation + galerie « Manioc frit » |
-| `close-up-hot-freshly-fried-french-fries-metal-basket.jpg` | Section produits (Transformation) + galerie « Manioc frit croustillant » |
-| `arrangement-nutritious-cassava-roots.jpg` | Illustration pôles (accueil) + galerie « Poudre de manioc » |
-| `arrangement-nutritious-cassava-roots (1).jpg` | Galerie « Feuilles de manioc (pondu) » |
-| `arrangement-nutritious-cassava-roots (2).jpg` | Galerie « Racines de manioc frais » |
+| `flat-lay-french-fries-bowl.jpg` | **Non utilisée** |
+| `close-up-hot-freshly-fried-french-fries-metal-basket.jpg` | **Non utilisée** |
+| `arrangement-nutritious-cassava-roots.jpg` | **Non utilisée** |
+| `arrangement-nutritious-cassava-roots (1).jpg` | **Non utilisée** |
+| `arrangement-nutritious-cassava-roots (2).jpg` | **Non utilisée** |
 | `delicious-french-fried-potato-mix-with-chilly-powder-wooden-table.jpg` | **Non utilisée** |
 | `delicious-french-fried-potato-mix-with-chilly-powder-wooden-table (1).jpg` | **Non utilisée** |
 
