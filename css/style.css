@@ -222,13 +222,13 @@ header {
 }
 
 .logo {
-  font-size: 1.6rem;
-  font-weight: 800;
-  letter-spacing: -0.5px;
+  display: inline-block;
 }
 
-.logo span {
-  color: var(--accent);
+.logo-img {
+  max-width: 220px;
+  height: auto;
+  display: block;
 }
 
 .nav-links {
