@@ -1091,7 +1091,15 @@ footer p {
    ========================================= */
 .hero-transport {
   text-align: center;
-  padding: 70px 0 80px;
+  padding: 70px 0 90px;
+}
+
+.hero-transport .two-col {
+  gap: 50px;
+}
+
+.hero-transport .scene-3d {
+  max-width: 500px;
 }
 
 .hero-transport-content {
