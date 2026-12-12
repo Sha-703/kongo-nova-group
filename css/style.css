@@ -226,9 +226,15 @@ header {
 }
 
 .logo-img {
+  width: 100%;
   max-width: 220px;
   height: auto;
   display: block;
+}
+
+.logo {
+  max-width: 220px;
+  display: inline-block;
 }
 
 .nav-links {
